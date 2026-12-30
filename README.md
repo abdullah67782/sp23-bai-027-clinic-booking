@@ -1,10 +1,12 @@
 # Clinic Appointment Booking System
 
-CSC337 midterm, Variant 3. Students book clinic slots, staff publish slots and manage appointments.
-Built from the design report in `../docs/Clinic Appointment Design Roll 27.docx`.
+Muhammad Abdullah, SP23-BAI-027. CSC337 Advanced Web Technologies, variant 3 (clinic slot / appointment, 409 when the
+slot is already taken). Students book clinic slots, staff publish slots and manage appointments.
 
+- `web/` **lab final**: Next.js App Router frontend (TypeScript, Tailwind CSS, NextAuth, TanStack Query)
+- `DECISIONS.md` rendering strategy of each page, `evidence/` test and log output
 - `backend/` Node.js + Express REST API under `/api/v1`, PostgreSQL, Redis cache, Socket.IO
-- `frontend/` small React app (Vite)
+- `frontend/` midterm React app (Vite)
 
 ## Setup
 
@@ -40,7 +42,34 @@ npm run dev                 http://localhost:5173 (proxies /api and /socket.io t
 For a single-server setup, run `npm run build` in `frontend/`; the backend then serves
 `frontend/dist` itself on port 5000.
 
-## Test accounts (created by `npm run seed`)
+## Lab final app (`web/`)
+
+With the API running and seeded:
+
+```
+cd web
+copy .env.example .env.local     (fill in NEXTAUTH_SECRET)
+npm install
+npm run dev                      http://localhost:3000
+```
+
+Test users: `student1` / `pass1234` and `staff1` / `pass1234`.
+
+`npm test` runs the Jest component tests and then the Playwright tests. Playwright needs Google Chrome, a finished
+`npm run build`, and the API running. It starts the app on port 3100, so set `NEXTAUTH_URL=http://localhost:3100` for it.
+Each run books one free slot.
+
+`GET /api/health` returns 200 when the API is reachable and 503 when it is not. Every request gets an
+`x-correlation-id` response header, and all log lines of that request contain the same ID.
+
+### Deploying to Vercel
+
+Two projects from this repository:
+
+1. Root directory `backend`, with `DATABASE_URL` pointing to a hosted PostgreSQL database. The build runs the seed.
+2. Root directory `web`, with `API_BASE_URL` (`https://<backend project>/api/v1`) and `NEXTAUTH_SECRET`.
+
+## Midterm test accounts (created by `npm run seed`)
 
 | Role    | Email               | Password   |
 |---------|---------------------|------------|
@@ -49,7 +78,7 @@ For a single-server setup, run `npm run build` in `frontend/`; the backend then 
 | staff   | sara@staff.test     | staff123   |
 | admin   | admin@clinic.test   | admin123   |
 
-The seed also adds three slots for tomorrow if the slot table is empty.
+The seed also adds 56 slots over the next 14 days if the slot table is empty.
 
 ## Checks
 

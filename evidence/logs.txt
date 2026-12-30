@@ -1,0 +1,17 @@
+$ curl -i -H "x-correlation-id: exam-SP23-BAI-027" http://localhost:3100/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-SP23-BAI-027
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+cache-control: no-store
+content-type: application/json
+Date: Wed, 30 Dec 2026 16:15:57 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":54.2136823,"timestamp":"2026-12-30T16:15:57.953Z","dependencies":{"api":"up"}}
+
+Server log lines written for this request:
+{"level":30,"time":"2026-12-30T16:15:57.904Z","service":"clinic-web","correlationId":"exam-SP23-BAI-027","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-30T16:15:57.905Z","service":"clinic-web","correlationId":"exam-SP23-BAI-027","msg":"health check started"}
+{"level":30,"time":"2026-12-30T16:15:57.953Z","service":"clinic-web","correlationId":"exam-SP23-BAI-027","api":"up","msg":"health check finished"}

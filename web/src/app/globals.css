@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #17302d;
+  --color-muted: #55706c;
+  --color-line: #d5e2df;
+  --color-paper: #f5f9f8;
+  --color-brand: #0f766e;
+  --color-brand-dark: #0b5650;
+  --color-brand-soft: #dcf1ee;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink antialiased; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center rounded-md bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-quiet { @apply inline-flex items-center justify-center rounded-md border border-line bg-white px-3 py-1.5 font-medium text-brand-dark hover:border-brand disabled:cursor-not-allowed disabled:opacity-50; }
+  .field { @apply w-full rounded-md border border-line bg-white px-3 py-2; }
+  .panel { @apply rounded-lg border border-line bg-white p-5; }
+  .alert { @apply rounded-md border border-red-300 bg-red-50 px-4 py-3 text-red-800; }
+}

@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server.js",
     "seed": "node --env-file-if-exists=.env seed.js",
-    "check": "node --env-file-if-exists=.env check.js"
+    "check": "node --env-file-if-exists=.env check.js",
+    "vercel-build": "node seed.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
